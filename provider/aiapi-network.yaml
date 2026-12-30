@@ -1,0 +1,53 @@
+provider: aiapi-network
+label:
+  en_US: AI API (aiapi.network)
+description:
+  en_US: Chat models from several labs through the OpenAI-compatible endpoint of AI API (aiapi.network).
+icon_small:
+  en_US: icon.svg
+icon_large:
+  en_US: icon.svg
+background: "#EEF2FF"
+help:
+  title:
+    en_US: Create a key at AI API (aiapi.network)
+  url:
+    en_US: https://aiapi.network/keys
+supported_model_types:
+  - llm
+configurate_methods:
+  - predefined-model
+  - customizable-model
+provider_credential_schema:
+  credential_form_schemas:
+    - variable: api_key
+      label:
+        en_US: API Key
+      type: secret-input
+      required: true
+      placeholder:
+        en_US: Paste your AI API key
+model_credential_schema:
+  model:
+    label:
+      en_US: Model ID
+    placeholder:
+      en_US: The ID of a text model from https://aiapi.network/models
+  credential_form_schemas:
+    - variable: api_key
+      label:
+        en_US: API Key
+      type: secret-input
+      required: true
+      placeholder:
+        en_US: Paste your AI API key
+models:
+  llm:
+    position: models/llm/_position.yaml
+    predefined:
+      - models/llm/*.yaml
+extra:
+  python:
+    provider_source: provider/aiapi_network.py
+    model_sources:
+      - models/llm/llm.py

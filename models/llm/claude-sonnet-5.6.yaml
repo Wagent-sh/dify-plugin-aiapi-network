@@ -1,0 +1,53 @@
+model: claude-sonnet-5.6
+label:
+  en_US: Claude Sonnet 5.6
+model_type: llm
+features:
+- tool-call
+- multi-tool-call
+- stream-tool-call
+- agent-thought
+- vision
+- structured-output
+model_properties:
+  mode: chat
+  context_size: 1000000
+parameter_rules:
+- name: temperature
+  use_template: temperature
+- name: top_p
+  use_template: top_p
+- name: max_tokens
+  use_template: max_tokens
+  required: true
+  default: 8192
+  min: 1
+  max: 128000
+- name: response_format
+  label:
+    en_US: Response Format
+  type: string
+  required: false
+  options:
+  - text
+  - json_object
+  - json_schema
+- name: json_schema
+  use_template: json_schema
+- name: retries
+  label:
+    en_US: Retries
+  type: int
+  help:
+    en_US: How often a request is sent again after 429, 500, 502, 503 or a connection that could not be opened. Waits as long as the API asks, up to 20 seconds in total. A timeout or a started answer is never repeated.
+  required: false
+  default: 2
+  min: 0
+  max: 3
+- name: fallback_model
+  label:
+    en_US: Fallback Model
+  type: string
+  help:
+    en_US: 'The ID of another model. The request goes to it once when this model still fails after its retries, before any of the answer has arrived. You pay the price of the model that answers. Empty: no other model is tried.'
+  required: false
